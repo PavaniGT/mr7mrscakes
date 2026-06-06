@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR7MRS Cakes</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f8;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #ff4f88, #ffb6c1);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: white;
+            color: #ff4f88;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #ff4f88;
+            margin-bottom: 30px;
+        }
+
+        /* GRID */
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            width: 260px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            color: #ff4f88;
+            margin: 10px 0 5px;
+        }
+
+        .card p {
+            padding: 0 10px 15px;
+            font-size: 14px;
+        }
+
+        /* CONTACT BOX */
+        .contact-box {
+            background: white;
+            display: inline-block;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        input,
+        textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #ff4f88;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* WHATSAPP BUTTON */
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 15px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ANIMATIONS */
+        .fade-in {
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .fade-in.delay {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1 class="fade-in">MR7MRS Cakes 🎂</h1>
+        <p class="fade-in delay">Luxury handmade cakes for your sweetest moments</p>
+        <a href="#menu" class="btn bounce">View Menu</a>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section">
+        <h2>About Us</h2>
+        <p>We create premium custom cakes for birthdays, weddings, and celebrations with love and perfection.</p>
+    </div>
+
+    <!-- MENU -->
+    <div class="section" id="menu">
+        <h2>Our Menu</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587">
+                <h3>Chocolate Dream</h3>
+                <p>Rs. 4500 - Rich chocolate cake</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e">
+                <h3>Vanilla Bliss</h3>
+                <p>Rs. 4000 - Soft vanilla cake</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636">
+                <h3>Berry Deluxe</h3>
+                <p>Rs. 5200 - Premium berry cake</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ORDER -->
+    <div class="section">
+        <h2>Place Your Order</h2>
+
+        <div class="contact-box">
+
+            <input id="name" placeholder="Your Name">
+            <input id="phone" placeholder="Phone Number">
+            <input id="cake" placeholder="Cake Type">
+            <textarea id="msg" placeholder="Delivery Address"></textarea>
+
+            <button class="btn" onclick="sendOrder()">Send Order on WhatsApp</button>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 MR7MRS Cakes | Designed with Love 💖</p>
+    </footer>
+
+    <a class="whatsapp" href="https://wa.me/947XXXXXXXX" target="_blank">
+        WhatsApp
+    </a>
+
+    <script>
+        function sendOrder() {
+            let name = document.getElementById("name").value;
+            let phone = document.getElementById("phone").value;
+            let cake = document.getElementById("cake").value;
+            let msg = document.getElementById("msg").value;
+
+            let text =
+                "Hello MR7MRS Cakes! Order:%0A" +
+                "Name: " + name + "%0A" +
+                "Phone: " + phone + "%0A" +
+                "Cake: " + cake + "%0A" +
+                "Address: " + msg;
+
+            window.open("https://wa.me/947XXXXXXXX?text=" + text, "_blank");
+        }
+    </script>
+
+</body>
+
+</html>
